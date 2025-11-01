@@ -18,3 +18,66 @@
     --foreground: #ededed;
   }
 }
+
+/* Copy-to-clipboard layout fix for code blocks
+   Ensures the copy button does not overlap code text on small screens.
+   Adjust selectors below if your copy button uses a different class name. */
+:root{
+  --copy-btn-size: 40px;
+  --copy-btn-gap: 12px;
+  --copy-btn-right: 8px;
+}
+
+pre[class*="language-"],
+pre {
+  position: relative;
+  overflow: auto;
+  padding-right: calc(var(--copy-btn-size) + var(--copy-btn-gap));
+  box-sizing: border-box;
+}
+
+pre > code {
+  display: block;
+  padding-right: calc(var(--copy-btn-size) + var(--copy-btn-gap));
+  box-sizing: border-box;
+}
+
+/* Try common copy button classnames used by many MDX/rehype plugins. */
+.copy-button,
+.copy-to-clipboard,
+.button--copy {
+  position: absolute;
+  top: 8px;
+  right: var(--copy-btn-right);
+  width: var(--copy-btn-size);
+  height: var(--copy-btn-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  border: none;
+  background: rgba(255,255,255,0.02);
+  color: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.copy-button:focus {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  pre[class*="language-"],
+  pre,
+  pre > code {
+    padding-right: calc(var(--copy-btn-size) + var(--copy-btn-gap) + 8px);
+  }
+  .copy-button,
+  .copy-to-clipboard,
+  .button--copy {
+    right: 8px;
+    top: 8px;
+  }
+}
